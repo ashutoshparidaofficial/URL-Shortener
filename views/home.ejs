@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f4f4f4;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            padding: 40px;
+            background: white;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            background: #333;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #555;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 8px;
+        }
+
+        .result a {
+            display: inline-block;
+            margin-top: 10px;
+            word-break: break-all;
+        }
+
+        .error {
+            margin-top: 20px;
+            color: red;
+        }
+
+        @media (max-width: 500px) {
+            form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🔗 URL Shortener</h1>
+
+        <p>Enter a long URL and get a short URL instantly.</p>
+
+        <form action="/url" method="POST">
+            <input
+                type="url"
+                name="url"
+                placeholder="Enter your long URL"
+                required
+            >
+
+            <button type="submit">Shorten</button>
+        </form>
+
+        <% if (typeof error !== "undefined") { %>
+            <p class="error"><%= error %></p>
+        <% } %>
+
+        <% if (typeof id !== "undefined") { %>
+            <div class="result">
+                <h3>Your Short URL 🎉</h3>
+
+                <a href="/url/<%= id %>">
+                    http://localhost:8001/url/<%= id %>
+                </a>
+            </div>
+        <% } %>
+    </div>
+
+</body>
+</html>
